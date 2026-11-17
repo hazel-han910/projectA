@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>ProjectA</title>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="mainPage">
+      <header>
+        <div class="logo">
+          <h1>Virtual Science</h1>
+          <p>눈으로 관찰하고, 직접 움직이며 배우는 인터랙티브 과학 학습 공간</p>
+        </div>
+        <div class="menu">
+          <div class="step1">
+            <ul>
+              <li class="on">초등학교</li>
+              <li>중학교</li>
+              <li>고등학교</li>
+            </ul>
+          </div>
+          <span class="arw"></span>
+          <div class="step2">
+            <ul>
+              <li>3 학년 1 학기</li>
+              <li>3 학년 2 학기</li>
+              <li>4 학년 1 학기</li>
+              <li>4 학년 2 학기</li>
+              <li>5 학년 1 학기</li>
+              <li>5 학년 2 학기</li>
+              <li class="on">6 학년 1 학기</li>
+              <li>6 학년 2 학기</li>
+            </ul>
+            <ul>
+              <li>1 학년</li>
+              <li>2 학년</li>
+              <li>3 학년</li>
+            </ul>
+            <ul>
+              <li>통합과학 1</li>
+              <li>통합과학 2</li>
+              <li>물리학</li>
+              <li>화학</li>
+              <li>생명과학</li>
+              <li>지구과학</li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <section>
+        <div class="cardWrap">
+          <div class="cardBox">
+            <div class="card">
+              <div class="ltitle">
+                <span>1단원 산과 염기</span>
+                <h3>지시약으로 용액<br/>분류하기</h3>
+              </div>
+              <div class="details">
+                <p>지시약의 색 변화를 관찰<em>하여</em> 용액의 성질을 구분할 수 있다.</p>
+                <span class="goBtn"><span></span><em></em></span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ltitle">
+                <span>2단원 물체의 운동</span>
+                <h3>물체의 빠르기<br/>비교하기</h3>
+              </div>
+              <div class="details">
+                <p>물체가 이동한 거리와 시간을 비교하여 물체의 빠르기를 <em>알아볼</em> 수 있다.</p>
+                <span class="goBtn"><span></span><em></em></span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ltitle">
+                <span>3단원 식물의 구조와 기능</span>
+                <h3>줄기에서 물의 이동<br/>관찰하기</h3>
+              </div>
+              <div class="details">
+                <p>색소가 든 물의 이동을 관찰하여 줄기가 하는 일을 이해할 수 있다.</p>
+                <span class="goBtn"><span></span><em></em></span>
+              </div>
+            </div>
+            <div class="card active">
+              <div class="ltitle">
+                <span>4단원 지구의 운동</span>
+                <h3>지구의 자전과 공전<br/>관찰하기</h3>
+              </div>
+              <div class="details">
+                <p>지구의 자전과 공전을 관찰<em>하여</em> 지구가 움직이는 방식을 이해할 수 있다.</p>
+                <span class="goBtn"><span></span><em></em></span>
+              </div>
+            </div>
+          </div>
+      
+          <span class="sldBtn prev off"></span>
+          <span class="sldBtn next"></span>
+        </div>
+      </section>
+      <footer>
+        <div class="txt">made by Han Hye Seong<br/>comet0910@naver.com  |  010 3244 8549</div>
+      </footer>
+    </div>
+
+    <div class="popup">
+      <div class="in">
+        <div class="bg"><img src="./images/popup_starsbg.png" /></div>
+        <h1 class="poptit">지구의 자전과 공전 관찰하기</h1>
+
+        <div class="part main on">
+          <div class="poptxt">
+            <h3 class="stit">지구의 움직임을 직접 관찰해 봅시다.</h3>
+            <div class="pbtn pt1" data-part="1"><span>지구의 자전 관찰하기</span></div>
+            <div class="pbtn pt2" data-part="2"><span>지구의 공전 관찰하기</span></div>
+          </div>
+          <div class="aniBox">
+            <div class="orbit">
+              <svg viewBox="0 0 1047 322" fill="none">
+                <path id="orbitPath" d="M 1042.53 161.005 C 1042.53 249.925 812.258 322.01 523.267 322.01 C 234.275 322.01 4 249.925 4 161.005 C 4 72.0843 234.275 0 523.267 0 C 812.258 0 1042.53 72.0843 1042.53 161.005 Z"/>
+              </svg>
+              <div class="img moon"></div>
+              <div class="img earth"></div>
+            </div>
+
+            <div class="img sun"></div>
+          </div>
+        </div>
+        
+        <div class="part part1" data-part="1">
+          <div class="poptxt"><h3 class="stit">지구의 자전</h3></div>
+          <div class="aniBox">
+            <div class="img sun"></div>
+            <div class="img earth"></div>
+          </div>
+          <div class="partTxt intro">
+            <p>자전은 지구가 스스로 도는 움직임을 말해요.</p>
+            <p>우리나라가 밝은 쪽에서 어두운 쪽으로 이동하면 어떤 일이 일어날 지 생각하며 관찰해 봅시다.</p>
+            <div class="btn start"></div>
+          </div>
+        </div>
+        <div class="part part2" data-part="2">
+          <div class="poptxt"><h3 class="stit">지구의 공전</h3></div>
+          <div class="aniBox">
+            <div class="img sun"></div>
+            <div class="img earth"></div>
+          </div>
+          <div class="partTxt intro">
+            <p>공전은 지구가 태양 주위를 도는 움직임을 말해요.</p>
+            <p>지구가 태양 주위를 돌 때 자전축의 방향이 어떻게 유지되는지 생각하며 관찰해 봅시다.</p>
+            <div class="btn start"></div>
+          </div>
+        </div>
+        <div class="btn first"></div>
+        <div class="btn return"></div>
+      </div>
+
+      <div class="btn close"></div>
+    </div>
+  </div>
+</body>
+<script src="./js/jquery-3.4.1.min.js"></script>
+<script>
+  var ani = [];
+  $(".sldBtn").on("click", function(){
+    if($(this).hasClass("prev")){
+      $(this).addClass("off");
+      $(".sldBtn.next").removeClass("off");
+      $(".cardWrap .cardBox").css("margin-left","0");
+    }else if($(this).hasClass("next")){
+      $(this).addClass("off");
+      $(".sldBtn.prev").removeClass("off");
+      $(".cardWrap .cardBox").css("margin-left","-390px");
+    }
+  });
+  
+  $(".cardBox .active .details").on("click", function(){
+    $(".popup").addClass("on");
+    ani[0] = setTimeout(function(){
+      $(".popup .aniBox .orbit").addClass("on");
+    }, 500);
+  });
+
+  $(".btn").on("click", function(){
+    if($(this).hasClass("close")){
+      $(".popup").removeClass("on");
+      clearTimeout(ani[0]);
+      ani[1] = setTimeout(function(){
+        $(".popup .part").removeClass("on");
+        $(".popup .main").addClass("on");
+        $(".popup .aniBox .orbit").removeClass("on");
+      }, 300);
+    }else if($(this).hasClass("return")){
+    }
+  });
+
+  $(".popup .main .pbtn").on("click", function(){
+    var btnPart = $(this).attr("data-part");
+    $(".popup .part[data-part='"+btnPart+"']").addClass("on");
+    $(".popup .main").removeClass("on");
+    $(".popup .main .orbit").removeClass("on");
+  });
+</script>
+</html>
