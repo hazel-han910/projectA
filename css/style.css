@@ -139,9 +139,9 @@ a:visited,a:hover,a:active,a:focus{ background:none; -webkit-tap-highlight-color
 .popup .main .poptxt .pbtn:hover { background:rgba(255,255,255,1); transition:background .3s; }
 .popup .main .aniBox { width:1095px; height:582px; background:url('../images/popup_main_anibg.png') no-repeat 0 0/100% auto; position:absolute; top:180px; left:315px; }
 .popup .main .aniBox .img.sun { width:308px; height:292px; top:78px; left:360px; }
-.popup .main .aniBox .orbit { margin-top:122px; transform:rotate(-15deg); }
+.popup .main .aniBox .orbit { margin-top:122px; position:relative; transform:rotate(-15deg); }
 .popup .main .aniBox .orbit #orbitPath { fill:none; stroke:none; }
-.popup .main .aniBox .orbit .img { offset-path:url(#orbitPath); offset-distance:var(--start); offset-rotate:0deg; position:absolute; top:0; left:0; }
+.popup .main .aniBox .orbit .img { offset-path:path("M 1042.53 161.005 C 1042.53 249.925 812.258 322.01 523.267 322.01 C 234.275 322.01 4 249.925 4 161.005 C 4 72.0843 234.275 0 523.267 0 C 812.258 0 1042.53 72.0843 1042.53 161.005 Z"); offset-distance:var(--start); offset-rotate:0deg; transform-box:border-box; position:absolute; top:0; left:0; }
 .popup .main .aniBox .orbit .img.moon { width:106px; height:106px; --start:35%; }
 .popup .main .aniBox .orbit .img.earth { width:178px; height:178px; --start:50%; }
 .popup .main .aniBox .orbit.on .img { animation:orbitMove 10s linear infinite; animation-direction:normal; }
