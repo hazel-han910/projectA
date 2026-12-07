@@ -60,8 +60,9 @@
               </div>
               <div class="details">
                 <p>지시약의 색 변화를 관찰<em>하여</em> 용액의 성질을 구분할 수 있다.</p>
-                <span class="goBtn"><span></span><em></em></span>
+                <span class="btn go"><em></em></span>
               </div>
+              <span class="btn desc"></span>
             </div>
             <div class="card">
               <div class="ltitle">
@@ -70,8 +71,9 @@
               </div>
               <div class="details">
                 <p>물체가 이동한 거리와 시간을 비교하여 물체의 빠르기를 <em>알아볼</em> 수 있다.</p>
-                <span class="goBtn"><span></span><em></em></span>
+                <span class="btn go"><em></em></span>
               </div>
+              <span class="btn desc"></span>
             </div>
             <div class="card">
               <div class="ltitle">
@@ -80,8 +82,9 @@
               </div>
               <div class="details">
                 <p>색소가 든 물의 이동을 관찰하여 줄기가 하는 일을 이해할 수 있다.</p>
-                <span class="goBtn"><span></span><em></em></span>
+                <span class="btn go"><em></em></span>
               </div>
+              <span class="btn desc"></span>
             </div>
             <div class="card active">
               <div class="ltitle">
@@ -90,8 +93,9 @@
               </div>
               <div class="details">
                 <p>지구의 자전과 공전을 관찰<em>하여</em> 지구가 움직이는 방식을 이해할 수 있다.</p>
-                <span class="goBtn"><span></span><em></em></span>
+                <span class="btn go"><em></em></span>
               </div>
+              <span class="btn desc"></span>
             </div>
           </div>
       
@@ -175,14 +179,19 @@
     }
   });
   
-  $(".cardBox .active .details").on("click", function(){
-    $(".popup").addClass("on");
-    ani[0] = setTimeout(function(){
-      $(".popup .aniBox .orbit").addClass("on");
-    }, 500);
+  $(".mainPage .cardBox .btn").on("click", function(){
+    if($(this).hasClass("desc")){
+      $(this).parent().toggleClass("on");
+    }else if($(this).hasClass("go")){
+      $(".popup").addClass("on");
+      ani[0] = setTimeout(function(){
+        $(".mainPage .cardBox .card").removeClass("on");
+        $(".popup .aniBox .orbit").addClass("on");
+      }, 500);
+    }
   });
 
-  $(".btn").on("click", function(){
+  $(".popup .btn").on("click", function(){
     if($(this).hasClass("close")){
       $(".popup").removeClass("on");
       clearTimeout(ani[0]);
