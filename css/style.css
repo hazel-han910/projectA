@@ -90,9 +90,10 @@ a:visited,a:hover,a:active,a:focus{ background:none; -webkit-tap-highlight-color
 .mainPage section .cardWrap .sldBtn::before { content:''; display:block; width:100%; height:100%; background:url("data:image/svg+xml,%3Csvg width='41' height='68' viewBox='0 0 41 68' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M37.0711 3.5498L7.07114 33.3059L37.0711 63.5498' stroke-width='10' stroke='%23000'/%3E%3C/svg%3E%0A") no-repeat center/contain; }
 .mainPage section .cardWrap .sldBtn.next::before { transform:scaleX(-1); }
 .mainPage section .cardWrap .sldBtn.off { opacity:.3; pointer-events:none; }
-.mainPage section .cardBox { display:flex; transition:all .3s; }
-.mainPage section .cardBox .card { overflow:hidden; margin-left:clamp(20px, calc(4.80vw - 29px), 40px); padding-top:clamp(246px, calc(22.11vw + 19px), 338px); width:clamp(264px, calc(20.67vw + 52px), 350px); height:clamp(362px, calc(28.36vw + 71px), 480px); border-radius:20px; background:#fff no-repeat 0 -19px/100% auto; flex:none; position:relative; }
-.mainPage section .cardBox .card:nth-child(1) { margin-left:clamp(95px, calc(14.42vw - 52px), 155px); background-image:url('../images/card1_bg.png'); }
+.mainPage section .cardBox { --card-width:clamp(264px, calc(20.67vw + 52px), 350px); --card-gap:clamp(20px, calc(4.80vw - 29px), 40px); margin-left:clamp(75px, calc(9.61vw - 23px), 115px); display:flex; transition:transform .3s; }
+.mainPage section .cardBox.active { transform:translateX(calc(0px - var(--card-width) - var(--card-gap))); }
+.mainPage section .cardBox .card { overflow:hidden; margin-left:var(--card-gap); padding-top:clamp(246px, calc(22.11vw + 19px), 338px); width:var(--card-width); height:clamp(362px, calc(28.36vw + 71px), 480px); border-radius:20px; background:#fff no-repeat 0 -19px/100% auto; flex:none; position:relative; }
+.mainPage section .cardBox .card:nth-child(1) { background-image:url('../images/card1_bg.png'); }
 .mainPage section .cardBox .card:nth-child(2) { background-image:url('../images/card2_bg.png'); }
 .mainPage section .cardBox .card:nth-child(3) { background-image:url('../images/card3_bg.png'); }
 .mainPage section .cardBox .card:nth-child(4) { background-image:url('../images/card4_bg.png'); }

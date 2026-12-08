@@ -189,16 +189,24 @@
 <script src="./js/part1.js"></script>
 <script>
   var ani = [];
-  $(".sldBtn").on("click", function(){
-    if($(this).hasClass("prev")){
-      $(this).addClass("off");
-      $(".sldBtn.next").removeClass("off");
-      $(".cardWrap .cardBox").css("margin-left","0");
-    }else if($(this).hasClass("next")){
-      $(this).addClass("off");
-      $(".sldBtn.prev").removeClass("off");
-      $(".cardWrap .cardBox").css("margin-left","-390px");
-    }
+  $(".cardWrap .sldBtn").on("click", function(){
+    var $botton = $(this);
+    var $wrap = $botton.closest(".cardWrap");
+    var activeCardBox = $botton.hasClass("next");
+
+    $wrap.find(".cardBox").toggleClass("active", activeCardBox);
+    $wrap.find(".sldBtn.prev").toggleClass("off", !activeCardBox);
+    $wrap.find(".sldBtn.next").toggleClass("off", activeCardBox);
+
+    // if($(this).hasClass("prev")){
+    //   $(this).addClass("off");
+    //   $(".sldBtn.next").removeClass("off");
+    //   $(".cardWrap .cardBox").css("margin-left","0");
+    // }else if($(this).hasClass("next")){
+    //   $(this).addClass("off");
+    //   $(".sldBtn.prev").removeClass("off");
+    //   $(".cardWrap .cardBox").css("margin-left","-390px");
+    // }
   });
   
   $(".mainPage .cardBox .btn").on("click", function(){
