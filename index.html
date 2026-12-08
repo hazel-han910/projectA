@@ -108,9 +108,9 @@
       </footer>
     </div>
 
-    <div class="popup">
+    <div class="popup pop4">
       <div class="in">
-        <div class="bg"><img src="./images/popup_starsbg.png" /></div>
+        <div class="bg"></div>
         <h1 class="poptit">지구의 자전과 공전 관찰하기</h1>
 
         <div class="part main on">
@@ -120,44 +120,65 @@
             <div class="pbtn pt2" data-part="2"><span>지구의 공전 관찰하기</span></div>
           </div>
           <div class="aniBox">
-            <div class="orbit">
-              <svg viewBox="0 0 1047 322" fill="none">
-                <path id="orbitPath" d="M 1042.53 161.005 C 1042.53 249.925 812.258 322.01 523.267 322.01 C 234.275 322.01 4 249.925 4 161.005 C 4 72.0843 234.275 0 523.267 0 C 812.258 0 1042.53 72.0843 1042.53 161.005 Z"/>
-              </svg>
-              <div class="img moon"></div>
-              <div class="img earth"></div>
+            <div class="aniInner">
+              <div class="orbit">
+                <div class="img moon"></div>
+                <div class="img earth"></div>
+              </div>
+              <div class="img sun"></div>
             </div>
-
-            <div class="img sun"></div>
           </div>
         </div>
         
         <div class="part part1" data-part="1">
           <div class="poptxt"><h3 class="stit">지구의 자전</h3></div>
           <div class="aniBox">
-            <div class="img sun"></div>
-            <div class="img earth"></div>
+            <div class="aniInner">
+              <div class="img sun"></div>
+              <div class="img earth"></div>
+
+              <div class="resultBox">
+                <div class="reImg ri1"></div>
+                <div class="reImg ri2"></div>
+              </div>
+            </div>
           </div>
           <div class="partTxt intro">
             <p>자전은 지구가 스스로 도는 움직임을 말해요.</p>
             <p>우리나라가 밝은 쪽에서 어두운 쪽으로 이동하면 어떤 일이 일어날 지 생각하며 관찰해 봅시다.</p>
             <div class="btn start"></div>
           </div>
+          <div class="partTxt ended off">
+            <p>지구가 자전하면 태양빛을 받는 쪽은 낮이 되고, <br/>태양빛을 받지 못하는 반대쪽은 밤이 됩니다.</p>
+          </div>
         </div>
         <div class="part part2" data-part="2">
           <div class="poptxt"><h3 class="stit">지구의 공전</h3></div>
           <div class="aniBox">
-            <div class="img sun"></div>
-            <div class="img earth"></div>
+            <div class="aniInner">
+              <div class="orbit">
+                <div class="img sun"></div>
+                <div class="img earth"></div>
+              </div>
+              <div class="resultBox">
+                <div class="reImg ri1"><div class="img earth"></div></div>
+                <div class="reImg ri2"><div class="img earth"></div></div>
+                <div class="reImg ri3"><div class="img earth"></div></div>
+                <div class="reImg ri4"><div class="img earth"></div></div>
+              </div>
+            </div>
           </div>
           <div class="partTxt intro">
             <p>공전은 지구가 태양 주위를 도는 움직임을 말해요.</p>
             <p>지구가 태양 주위를 돌 때 자전축의 방향이 어떻게 유지되는지 생각하며 관찰해 봅시다.</p>
             <div class="btn start"></div>
           </div>
+          <div class="partTxt ended off">
+            <p>지구가 공전하는 동안 자전축은 거의 일정한 방향을<br/> 유지합니다.</p>
+          </div>
         </div>
         <div class="btn first"></div>
-        <div class="btn return"></div>
+        <div class="btn return off"></div>
       </div>
 
       <div class="btn close"></div>
@@ -165,6 +186,7 @@
   </div>
 </body>
 <script src="./js/jquery-3.4.1.min.js"></script>
+<script src="./js/part1.js"></script>
 <script>
   var ani = [];
   $(".sldBtn").on("click", function(){
