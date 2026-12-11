@@ -93,7 +93,7 @@
               </div>
               <div class="details">
                 <p>지구의 자전과 공전을 관찰<em>하여</em> 지구가 움직이는 방식을 이해할 수 있다.</p>
-                <span class="btn go"><em></em></span>
+                <span class="btn go" data-pop="pop4"><em></em></span>
               </div>
               <span class="btn desc"></span>
             </div>
@@ -135,7 +135,7 @@
           <div class="aniBox">
             <div class="aniInner">
               <div class="img sun"></div>
-              <div class="img earth"></div>
+              <div class="img"><div class="sprite" data-cut="48" data-loop="1"></div></div>
 
               <div class="resultBox">
                 <div class="reImg ri1"></div>
@@ -177,7 +177,7 @@
             <p>지구가 공전하는 동안 자전축은 거의 일정한 방향을<br/> 유지합니다.</p>
           </div>
         </div>
-        <div class="btn first"></div>
+        <div class="btn first off"></div>
         <div class="btn return off"></div>
       </div>
 
@@ -186,59 +186,41 @@
   </div>
 </body>
 <script src="./js/jquery-3.4.1.min.js"></script>
+<script src="./js/common.js"></script>
 <script src="./js/part1.js"></script>
 <script>
-  var ani = [];
-  $(".cardWrap .sldBtn").on("click", function(){
-    var $botton = $(this);
-    var $wrap = $botton.closest(".cardWrap");
-    var activeCardBox = $botton.hasClass("next");
-
-    $wrap.find(".cardBox").toggleClass("active", activeCardBox);
-    $wrap.find(".sldBtn.prev").toggleClass("off", !activeCardBox);
-    $wrap.find(".sldBtn.next").toggleClass("off", activeCardBox);
-
-    // if($(this).hasClass("prev")){
-    //   $(this).addClass("off");
-    //   $(".sldBtn.next").removeClass("off");
-    //   $(".cardWrap .cardBox").css("margin-left","0");
-    // }else if($(this).hasClass("next")){
-    //   $(this).addClass("off");
-    //   $(".sldBtn.prev").removeClass("off");
-    //   $(".cardWrap .cardBox").css("margin-left","-390px");
-    // }
-  });
+  // var ani = [];
   
-  $(".mainPage .cardBox .btn").on("click", function(){
-    if($(this).hasClass("desc")){
-      $(this).parent().toggleClass("on");
-    }else if($(this).hasClass("go")){
-      $(".popup").addClass("on");
-      ani[0] = setTimeout(function(){
-        $(".mainPage .cardBox .card").removeClass("on");
-        $(".popup .aniBox .orbit").addClass("on");
-      }, 500);
-    }
-  });
+  // $(".mainPage .cardBox .btn").on("click", function(){
+  //   if($(this).hasClass("desc")){
+  //     $(this).parent().toggleClass("on");
+  //   }else if($(this).hasClass("go")){
+  //     $(".popup").addClass("on");
+  //     ani[0] = setTimeout(function(){
+  //       $(".mainPage .cardBox .card").removeClass("on");
+  //       $(".popup .aniBox .orbit").addClass("on");
+  //     }, 500);
+  //   }
+  // });
 
-  $(".popup .btn").on("click", function(){
-    if($(this).hasClass("close")){
-      $(".popup").removeClass("on");
-      clearTimeout(ani[0]);
-      ani[1] = setTimeout(function(){
-        $(".popup .part").removeClass("on");
-        $(".popup .main").addClass("on");
-        $(".popup .aniBox .orbit").removeClass("on");
-      }, 300);
-    }else if($(this).hasClass("return")){
-    }
-  });
+  // $(".popup .btn").on("click", function(){
+  //   if($(this).hasClass("close")){
+  //     $(".popup").removeClass("on");
+  //     clearTimeout(ani[0]);
+  //     ani[1] = setTimeout(function(){
+  //       $(".popup .part").removeClass("on");
+  //       $(".popup .main").addClass("on");
+  //       $(".popup .aniBox .orbit").removeClass("on");
+  //     }, 300);
+  //   }
+  // });
 
   $(".popup .main .pbtn").on("click", function(){
     var btnPart = $(this).attr("data-part");
     $(".popup .part[data-part='"+btnPart+"']").addClass("on");
     $(".popup .main").removeClass("on");
     $(".popup .main .orbit").removeClass("on");
+    $(".popup .btn.first").removeClass("off");
   });
 </script>
 </html>
