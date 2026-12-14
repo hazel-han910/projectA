@@ -5,7 +5,7 @@ const cardBox = document.querySelector(".cardWrap .cardBox");
 const cards = document.querySelectorAll(".cardWrap .cardBox .card");
 
 const btns = document.querySelectorAll(".wrapper .btn");
-let descBtn, goBtn, startBtn, firstBtn, returnBtn, closeBtn;
+let goBtn, firstBtn, closeBtn, curPop;
 
 /* btn func */
 btns.forEach(function(button){
@@ -131,5 +131,10 @@ function createSpritePlayer(sprite, onEnded){
     }, interval);
   }
 
-  return { start };
+  function stop(){
+    clearInterval(timerId);
+    timerId = null;
+  }
+
+  return { start, stop };
 }

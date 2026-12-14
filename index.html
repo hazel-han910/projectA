@@ -187,40 +187,5 @@
 </body>
 <script src="./js/jquery-3.4.1.min.js"></script>
 <script src="./js/common.js"></script>
-<script src="./js/part1.js"></script>
-<script>
-  // var ani = [];
-  
-  // $(".mainPage .cardBox .btn").on("click", function(){
-  //   if($(this).hasClass("desc")){
-  //     $(this).parent().toggleClass("on");
-  //   }else if($(this).hasClass("go")){
-  //     $(".popup").addClass("on");
-  //     ani[0] = setTimeout(function(){
-  //       $(".mainPage .cardBox .card").removeClass("on");
-  //       $(".popup .aniBox .orbit").addClass("on");
-  //     }, 500);
-  //   }
-  // });
-
-  // $(".popup .btn").on("click", function(){
-  //   if($(this).hasClass("close")){
-  //     $(".popup").removeClass("on");
-  //     clearTimeout(ani[0]);
-  //     ani[1] = setTimeout(function(){
-  //       $(".popup .part").removeClass("on");
-  //       $(".popup .main").addClass("on");
-  //       $(".popup .aniBox .orbit").removeClass("on");
-  //     }, 300);
-  //   }
-  // });
-
-  $(".popup .main .pbtn").on("click", function(){
-    var btnPart = $(this).attr("data-part");
-    $(".popup .part[data-part='"+btnPart+"']").addClass("on");
-    $(".popup .main").removeClass("on");
-    $(".popup .main .orbit").removeClass("on");
-    $(".popup .btn.first").removeClass("off");
-  });
-</script>
+<script src="./js/pop4_parts.js"></script>
 </html>

@@ -182,7 +182,9 @@ a:visited,a:hover,a:active,a:focus{ background:none; -webkit-tap-highlight-color
 .pop4 .part2 .aniBox { --aniwidth:800px; width:clamp(510px, calc(69.71vw - 203px), 800px); aspect-ratio:800 / 506; top:50%; left:50%; transform:translate(-50%, -50%); }
 .pop4 .part2 .aniBox .orbit { width:800px; height:506px; background:url('../images/popup_part2_orbit.png') no-repeat center/contain; }
 .pop4 .part2 .aniBox .img.sun { width:148px; height:148px; top:50%; left:50%; transform:translate(-50%, -50%); }
-.pop4 .part2 .aniBox .img.earth { margin-left:-395px; width:165px; height:165px; top:50%; left:50%; transform:translate(-50%, -50%); }
+/* .pop4 .part2 .aniBox .img.earth { margin-left:-395px; width:165px; height:165px; top:50%; left:50%; transform:translate(-50%, -50%); } */
+.pop4 .part2 .aniBox .img.earth { width:165px; height:165px; }
+.pop4 .part2 .aniBox .orbit .img.earth { --start:50%; offset-path:path("M800 253C800 392.728 620.914 506 400 506C179.086 506 0 392.728 0 253C0 113.272 179.086 0 400 0C620.914 0 800 113.272 800 253Z"); offset-distance:var(--start); offset-rotate:0deg; transform-box:border-box; position:absolute; top:0; left:0; }
 .pop4 .part2 .aniBox .resultBox { width:100%; height:100%; position:absolute; top:0; left:0; }
 .pop4 .part2 .aniBox .resultBox .reImg { position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); }
 .pop4 .part2 .aniBox .resultBox .reImg::before { content:''; display:block; width:4px; height:244px; background:#fff; position:absolute; top:50%; left:50%; transform-origin:center; transform:translate(-50%, -50%) rotate(23deg); }
@@ -191,3 +193,4 @@ a:visited,a:hover,a:active,a:focus{ background:none; -webkit-tap-highlight-color
 .pop4 .part2 .aniBox .resultBox .reImg.ri3 { margin-left:395px; }
 .pop4 .part2 .aniBox .resultBox .reImg.ri4 { margin-top:-230px; margin-left:50px; }
 .pop4 .part2 .aniBox .resultBox .reImg .img { margin-left:0; position:relative; top:0; left:0; transform:none; }
+.pop4 .part2 .aniBox.on .orbit .img.earth { animation:orbitMove 10s linear 1; animation-direction:normal; }
