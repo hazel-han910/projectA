@@ -132,7 +132,7 @@
   }
 
   function resetPart1(){
-    spritePlayer1.stop();
+    spritePlayer1.reset();
     for(let i = 0; i < stime.length; i++){ clearTimeout(stime[i]); }
 
     returnBtn.classList.add("off");
@@ -147,34 +147,16 @@
    resultBox2.classList.remove("on");
    endedTxt2.classList.add("off");
   }
-})();
 
-
-
-/*
-// Sprite
-var Sprite = document.querySelector(".part1 .aniBox .sprite");
-
-var frame = 0;
-var frameTotal = 48;
-var frameWidth = 510;
-var frameHeight = 510;
-var targetLoops = 1;
-var completedLoops = 0;
-var playSprite = null;
-
-function spriteStart(){
-  frame += 1;
-  frame %= frameTotal;
-  Sprite.style.backgroundPosition = `${-frameWidth * (frame % 7)}px ${-frameHeight * Math.floor(frame / 7)}px`;
-  if(frame === 0){
-    completedLoops += 1;
-    
-    if(completedLoops >= targetLoops){
-      clearTimeout(playSprite);
-      playSprite = null;
-      spriteEnded();
+  const guideScreen = window.matchMedia( "(width < 1024px), (height < 576px)" );
+  guideScreen.addEventListener("change", function(e){
+    if(!e.matches || !curPop.classList.contains("on")) return;
+    if(part1.classList.contains("on")){
+      resetPart1();
+      introTxt1.classList.remove("off");
+    } else if(part2.classList.contains("on")){
+      resetPart2();
+      introTxt2.classList.remove("off");
     }
-  }
-}
-*/
+  });
+})();

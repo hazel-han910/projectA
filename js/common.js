@@ -136,5 +136,12 @@ function createSpritePlayer(sprite, onEnded){
     timerId = null;
   }
 
-  return { start, stop };
+  function reset(){
+    stop();
+    frame = 0;
+    completedLoops = 0;
+    sprite.style.backgroundPosition = "0px 0px;"
+  }
+
+  return { start, stop, reset };
 }
