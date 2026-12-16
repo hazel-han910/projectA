@@ -13,9 +13,12 @@
 
   const pbtns = mainP.querySelectorAll(".pbtn");
   const Sprite1 = document.querySelector(".part1 .sprite");
-  const resultBox = part1.querySelector(".resultBox");
+  const resultBox1 = part1.querySelector(".resultBox");
   const introTxt1 = part1.querySelector(".partTxt.intro");
   const endedTxt1 = part1.querySelector(".partTxt.ended");
+  const resultBox2 = part2.querySelector(".resultBox");
+  const introTxt2 = part2.querySelector(".partTxt.intro");
+  const endedTxt2 = part2.querySelector(".partTxt.ended");
 
   const spritePlayer1 = createSpritePlayer(Sprite1, spriteEnded);
 
@@ -47,10 +50,19 @@
       let $this = e.currentTarget;
       
       $this.parentElement.classList.add("off");
-      if($this.closest(".part").classList.contains("part1")){
+      if($this.closest(".part").dataset.part == 1){
         spritePlayer1.start(50);
-      }else if($this.closest(".part").classList.contains("part2")){
-
+      }else if($this.closest(".part").dataset.part == 2){
+        part2.querySelector(".aniBox").classList.add("on");
+        resultBox2.classList.add("on");
+        stime[4] = setTimeout(function(){
+          stime[5] = setTimeout(function(){
+            endedTxt2.classList.remove("off");
+            stime[6] = setTimeout(function(){
+              returnBtn.classList.remove("off");
+            }, 500);
+          }, 500);
+        }, 10300);
       }
     });
   });
@@ -62,15 +74,29 @@
         spritePlayer1.start(50);
       }, 300);
     }else if(part2.classList.contains("on")){
-
+      resetPart2();
+      stime[7] = setTimeout(function(){
+        part2.querySelector(".aniBox").classList.add("on");
+        resultBox2.classList.add("on");
+        stime[4] = setTimeout(function(){
+          stime[5] = setTimeout(function(){
+            endedTxt2.classList.remove("off");
+            stime[6] = setTimeout(function(){
+              returnBtn.classList.remove("off");
+            }, 500);
+          }, 500);
+        }, 10300);
+      }, 300);
     }
   });
 
   firstBtn.addEventListener("click", function(){
     if(part1.classList.contains("on")){
       resetPart1();
+      introTxt1.classList.remove("off");
     }else if(part2.classList.contains("on")){
-      
+      resetPart2();
+      introTxt2.classList.remove("off");
     }
     document.querySelectorAll(".part").forEach(function(part){
       part.classList.remove("on");
@@ -78,12 +104,24 @@
     document.querySelector(".main").classList.add("on");
     document.querySelector(".main .orbit").classList.add("on");
     this.classList.add("off");
-    introTxt1.classList.remove("off");
+  });
+
+  closeBtn.addEventListener("click", function(){
+    setTimeout(function(){
+      resetPart1();
+      resetPart2();
+      document.querySelectorAll(".part").forEach(function(part){
+        part.classList.remove("on");
+      });
+      introTxt1.classList.remove("off");
+      introTxt2.classList.remove("off");
+      firstBtn.classList.add("off");
+    },300);
   });
 
   function spriteEnded(){
     stime[0] = setTimeout(function(){
-      resultBox.classList.add("on");
+      resultBox1.classList.add("on");
         stime[1] = setTimeout(function(){
           endedTxt1.classList.remove("off");
           stime[2] = setTimeout(function(){
@@ -98,8 +136,16 @@
     for(let i = 0; i < stime.length; i++){ clearTimeout(stime[i]); }
 
     returnBtn.classList.add("off");
-    resultBox.classList.remove("on");
+    resultBox1.classList.remove("on");
     endedTxt1.classList.add("off");
+  }
+
+  function resetPart2(){
+   for(let i = 0; i < stime.length; i++){ clearTimeout(stime[i]); }
+   returnBtn.classList.add("off");
+   part2.querySelector(".aniBox").classList.remove("on");
+   resultBox2.classList.remove("on");
+   endedTxt2.classList.add("off");
   }
 })();
 
