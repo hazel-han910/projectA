@@ -32,7 +32,7 @@ em,address{ font-style:normal; }
 a { text-decoration:none; outline:none; -webkit-tap-highlight-color:rgba(0,0,0,0); -webkit-tap-highlight-color:transparent; }
 a:visited,a:hover,a:active,a:focus{ background:none; -webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-tap-highlight-color:transparent; }
 button { border:none; background:transparent; }
-button:focus { outline:auto; }
+button:focus-visible { outline:auto; }
 
 body { padding-block:max(0px, calc((100vh - 810px) / 2)); background:#DEF0FD; }
 .wrapper { overflow:hidden; margin-inline:auto; width:100%; height:100%; max-width:1440px; max-height:810px; min-height:576px; background:#DEF0FD; position:relative; --layout-width:min(100vw, 177.7778vh, 1440px); -webkit-user-select:none; -webkit-user-drag:none; }
