@@ -113,6 +113,7 @@
       document.querySelectorAll(".part").forEach(function(part){
         part.classList.remove("on");
       });
+      document.querySelector(".main .orbit").classList.remove("on");
       introTxt1.classList.remove("off");
       introTxt2.classList.remove("off");
       firstBtn.classList.add("off");

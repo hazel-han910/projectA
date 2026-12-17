@@ -1,8 +1,10 @@
 var ani = [];
 
 const popups = document.querySelectorAll(".popup");
+const mainPage = document.querySelector(".mainPage");
 const cardBox = document.querySelector(".cardWrap .cardBox");
 const cards = document.querySelectorAll(".cardWrap .cardBox .card");
+let popupReturnButton = null;
 
 const btns = document.querySelectorAll(".wrapper .btn");
 let goBtn, firstBtn, closeBtn, curPop;
@@ -17,7 +19,13 @@ btns.forEach(function(button){
 
       popups.forEach(function(popup){
         if(popup.classList.contains(popupName)){
+          const card = clickBtn.closest(".card");
+          popupReturnButton = card.querySelector(".btn.desc");
+
           popup.classList.add("on");
+          popup.inert = false;
+          popup.querySelector(".btn.close").focus();
+          mainPage.inert = true;
         }
       });
     } else if(clickBtn.classList.contains("desc")){
@@ -26,13 +34,22 @@ btns.forEach(function(button){
       }else{
         clickBtn.parentElement.classList.add("on");
       }
+      clickBtn.setAttribute( "aria-expanded", String(clickBtn.parentElement.classList.contains("on")) );
     } else if(clickBtn.classList.contains("close")){
       popups.forEach(function(popup){
+        popup.inert = true;
         popup.classList.remove("on");
       });
       cards.forEach(function(card){
         card.classList.remove("on");
+        card.querySelector(".btn.desc")?.setAttribute("aria-expanded", "false");
       });
+      mainPage.inert = false;
+
+      if(popupReturnButton) {
+        popupReturnButton.focus();
+        popupReturnButton = null;
+      }
     }
   });
 });
@@ -60,6 +77,22 @@ function updateCarousel(){
   }
 
   currentIdx === lastIdx ? nextBtn.classList.add("off") : nextBtn.classList.remove("off");
+
+  const focusedButton = document.activeElement;
+
+  prevBtn.disabled = currentIdx === 0;
+  nextBtn.disabled = currentIdx === lastIdx;
+
+  cards.forEach(function(card, index){
+    const isVisible = index >= currentIdx && index < currentIdx + visibleCards;
+    card.inert = !isVisible;
+  });
+
+  if(focusedButton === nextBtn && nextBtn.disabled && !prevBtn.disabled){
+    prevBtn.focus();
+  }else if(focusedButton === prevBtn && prevBtn.disabled && !nextBtn.disabled){
+    nextBtn.focus();
+  }
 }
 
 sldBtns.forEach(function(button){
@@ -80,6 +113,7 @@ sldBtns.forEach(function(button){
   });
 });
 
+updateCarousel();
 
 /* Sprite 스프라이트 */
 function createSpritePlayer(sprite, onEnded){

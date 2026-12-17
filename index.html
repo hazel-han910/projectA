@@ -50,76 +50,76 @@
           </div>
         </div>
       </header>
-      <section>
+      <main>
         <div class="cardWrap">
           <div class="cardViewport">
             <div class="cardBox">
               <div class="card">
                 <div class="ltitle">
                   <span>1단원 산과 염기</span>
-                  <h3>지시약으로 용액<br/>분류하기</h3>
+                  <h2>지시약으로 용액<br>분류하기</h2>
                 </div>
-                <div class="details">
+                <div class="details" id="card1-details">
                   <p>지시약의 색 변화를 관찰<em>하여</em> 용액의 성질을 구분할 수 있다.</p>
-                  <span class="btn go"><em></em></span>
+                  <button type="button" class="btn go" aria-label="실험하기" disabled></button>
                 </div>
-                <span class="btn desc"></span>
+                <button type="button" class="btn desc" aria-label="산과 염기 실험 목표" aria-controls="card1-details" aria-expanded="false"></button>
               </div>
               <div class="card">
                 <div class="ltitle">
                   <span>2단원 물체의 운동</span>
-                  <h3>물체의 빠르기<br/>비교하기</h3>
+                  <h2>물체의 빠르기<br>비교하기</h2>
                 </div>
-                <div class="details">
+                <div class="details" id="card2-details">
                   <p>물체가 이동한 거리와 시간을 비교하여 물체의 빠르기를 <em>알아볼</em> 수 있다.</p>
-                  <span class="btn go"><em></em></span>
+                  <button type="button" class="btn go" aria-label="실험하기" disabled></button>
                 </div>
-                <span class="btn desc"></span>
+                <button type="button" class="btn desc" aria-label="물체의 운동 실험 목표" aria-controls="card2-details" aria-expanded="false"></button>
               </div>
               <div class="card">
                 <div class="ltitle">
                   <span>3단원 식물의 구조와 기능</span>
-                  <h3>줄기에서 물의 이동<br/>관찰하기</h3>
+                  <h2>줄기에서 물의 이동<br>관찰하기</h2>
                 </div>
-                <div class="details">
+                <div class="details" id="card3-details">
                   <p>색소가 든 물의 이동을 관찰하여 줄기가 하는 일을 이해할 수 있다.</p>
-                  <span class="btn go"><em></em></span>
+                  <button type="button" class="btn go" aria-label="실험하기" disabled></button>
                 </div>
-                <span class="btn desc"></span>
+                <button type="button" class="btn desc" aria-label="식물의 구조와 기능 실험 목표" aria-controls="card3-details" aria-expanded="false"></button>
               </div>
               <div class="card active">
                 <div class="ltitle">
                   <span>4단원 지구의 운동</span>
-                  <h3>지구의 자전과 공전<br/>관찰하기</h3>
+                  <h2>지구의 자전과 공전<br>관찰하기</h2>
                 </div>
-                <div class="details">
+                <div class="details" id="card4-details">
                   <p>지구의 자전과 공전을 관찰<em>하여</em> 지구가 움직이는 방식을 이해할 수 있다.</p>
-                  <span class="btn go" data-pop="pop4"><em></em></span>
+                  <button type="button" class="btn go" data-pop="pop4" aria-label="실험하기"></button>
                 </div>
-                <span class="btn desc"></span>
+                <button type="button" class="btn desc" aria-label="지구의 운동 실험 목표" aria-controls="card4-details" aria-expanded="false"></button>
               </div>
             </div>
           </div>
       
-          <span class="sldBtn prev off"></span>
-          <span class="sldBtn next"></span>
+          <button type="button" aria-label="이전 카드" class="sldBtn prev off" disabled></button>
+          <button type="button" aria-label="다음 카드" class="sldBtn next"></button>
         </div>
-      </section>
+      </main>
       <footer>
         <div class="txt">made by Han Hye Seong</div>
       </footer>
     </div>
 
-    <div class="popup pop4">
+    <div class="popup pop4" inert>
       <div class="in">
         <div class="bg"></div>
-        <h1 class="poptit">지구의 자전과 공전 관찰하기</h1>
+        <h2 class="poptit">지구의 자전과 공전 관찰하기</h2>
 
         <div class="part main on">
           <div class="poptxt">
-            <h3 class="stit">지구의 움직임을 직접 관찰해 봅시다.</h3>
-            <div class="pbtn pt1" data-part="1"><span>지구의 자전 관찰하기</span></div>
-            <div class="pbtn pt2" data-part="2"><span>지구의 공전 관찰하기</span></div>
+            <p class="stit">지구의 움직임을 직접 관찰해 봅시다.</p>
+            <button type="button" class="pbtn pt1" data-part="1"><span>지구의 자전 관찰하기</span></button>
+            <button type="button" class="pbtn pt2" data-part="2"><span>지구의 공전 관찰하기</span></button>
           </div>
           <div class="aniBox">
             <div class="aniInner">
@@ -132,7 +132,7 @@
           </div>
         </div>
         
-        <div class="part part1" data-part="1">
+        <div class="part part1" data-part="1" id="part1">
           <div class="poptxt"><h3 class="stit">지구의 자전</h3></div>
           <div class="aniBox">
             <div class="aniInner">
@@ -148,13 +148,13 @@
           <div class="partTxt intro">
             <p>자전은 지구가 스스로 도는 움직임을 말해요.</p>
             <p>우리나라가 밝은 쪽에서 어두운 쪽으로 이동하면 어떤 일이 일어날 지 생각하며 관찰해 봅시다.</p>
-            <div class="btn start"></div>
+            <button type="button" class="btn start" aria-label="관찰시작" aria-controls="part1"></button>
           </div>
           <div class="partTxt ended off">
-            <p>지구가 자전하면 태양빛을 받는 쪽은 낮이 되고, <br/>태양빛을 받지 못하는 반대쪽은 밤이 됩니다.</p>
+            <p>지구가 자전하면 태양빛을 받는 쪽은 낮이 되고, <br>태양빛을 받지 못하는 반대쪽은 밤이 됩니다.</p>
           </div>
         </div>
-        <div class="part part2" data-part="2">
+        <div class="part part2" data-part="2" id="part2">
           <div class="poptxt"><h3 class="stit">지구의 공전</h3></div>
           <div class="aniBox">
             <div class="aniInner">
@@ -173,17 +173,17 @@
           <div class="partTxt intro">
             <p>공전은 지구가 태양 주위를 도는 움직임을 말해요.</p>
             <p>지구가 태양 주위를 돌 때 자전축의 방향이 어떻게 유지되는지 생각하며 관찰해 봅시다.</p>
-            <div class="btn start"></div>
+            <button type="button" class="btn start" aria-label="관찰시작" aria-controls="part2"></button>
           </div>
           <div class="partTxt ended off">
-            <p>지구가 공전하는 동안 자전축은 거의 일정한 방향을<br/> 유지합니다.</p>
+            <p>지구가 공전하는 동안 자전축은 거의 일정한 방향을<br> 유지합니다.</p>
           </div>
         </div>
-        <div class="btn first off"></div>
-        <div class="btn return off"></div>
+        <button type="button" class="btn first off" aria-label="지구의 운동 팝업 목록으로"></button>
+        <button type="button" class="btn return off" aria-label="다시 관찰하기"></button>
       </div>
 
-      <div class="btn close"></div>
+      <button type="button" class="btn close" aria-label="팝업 닫기"></button>
     </div>
   </div>
 
@@ -193,15 +193,15 @@
       <div class="tablet"><span><em></em></span></div>
     </div>
     <div class="guideTxt">
-      <h3>더 넓은 화면이 필요해요.</h3>
+      <h2>더 넓은 화면이 필요해요.</h2>
       <p>
         <strong>태블릿을 가로로 돌려보세요.</strong>
         <span>그래도 이 안내가 보인다면 pc처럼 더 넓은 화면에서 열어주세요.</span>
       </p>
     </div>
   </div>
+  <script src="./js/jquery-3.4.1.min.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/pop4_parts.js"></script>
 </body>
-<script src="./js/jquery-3.4.1.min.js"></script>
-<script src="./js/common.js"></script>
-<script src="./js/pop4_parts.js"></script>
 </html>
