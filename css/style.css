@@ -18,7 +18,7 @@
 =========================================================================================================*/
 *, *:after, *:before { margin:0; padding:0; box-sizing:border-box; -moz-box-sizing:border-box;-webkit-box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 *:focus { outline:none; }
-html, body {margin:0; padding:0; width:100%; height:100%; font-size:100%; -webkit-text-size-adjust:none; }
+html, body {margin:0; padding:0; width:100%; height:100%; font-size:100%; -webkit-text-size-adjust:none; overscroll-behavior-y:none; }
 body { overflow-x:hidden; color:#000; font-family:'Paperlogy5',"맑은 고딕", "Malgun Gothic", Arial, sans-serif; font-weight:100%; }
 ul, li, ol { list-style:none; }
 fieldset{ border:none;}
