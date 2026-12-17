@@ -31,7 +31,7 @@ table { border-collapse:collapse; }
 em,address{ font-style:normal; }
 a { text-decoration:none; outline:none; -webkit-tap-highlight-color:rgba(0,0,0,0); -webkit-tap-highlight-color:transparent; }
 a:visited,a:hover,a:active,a:focus{ background:none; -webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-tap-highlight-color:transparent; }
-button { border:none; background:transparent; }
+button { border:none; background:transparent; color:#000; }
 button:focus-visible { outline:auto; }
 
 body { padding-block:max(0px, calc((100vh - 810px) / 2)); background:#DEF0FD; }
